@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HEDIT | Mobile Invitation Collection</title>
+    
+    <meta property="og:title" content="가장 우리다운 시작, HEDIT">
+    <meta property="og:description" content="HEDIT의 모바일 청첩장 컬렉션을 확인해보세요.">
+    <meta property="og:image" content="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ"> 
+    <meta property="og:url" content="https://내쇼케이스주소.com">
+
+    <style>
+        /* [HEDIT!] 본문 폰트 [Resolve-Light.otf] 등록 */
+        @font-face {
+            font-family: 'Resolve-Light';
+            src: url('./Resolve-Light.otf') format('opentype');
+            font-weight: 300;
+            font-style: normal;
+        }
+
+        :root {
+            --bg-color: #fcfcfc;
+            --text-dark: #262626;
+            --text-light: #888888;
+            --accent-gold: #c9a96e;
+            --border-color: #eeeeee;
+            
+            /* 본문 폰트로 Resolve-Light 지정 */
+            --font-main: 'Resolve-Light', sans-serif; 
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 상단 헤더 */
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        .logo-container {
+            margin: 0 auto;
+            /* 로고 사이즈를 1/4로 축소 (약 37px) */
+            max-width: 37.5px; 
+            height: auto;
+        }
+
+        .logo-img {
+            width: 100%; 
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 15px;
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+
+        /* 메인 컨테이너 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 80px;
+        }
+
+        /* 타입 선택 탭 */
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-family: var(--font-main);
+            font-size: 14px;
+            color: var(--text-light);
+            padding: 15px 15px;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s ease;
+            letter-spacing: 0.5px;
+            text-transform: uppercase; 
+        }
+
+        .tab-btn.active {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--text-dark);
+        }
+
+        /* 디자인 리스트 그리드 */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            display: none; 
+        }
+
+        .design-grid.active {
+            display: grid;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* 개별 디자인 카드 */
+        .design-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            cursor: pointer; 
+        }
+
+        .design-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.06);
+        }
+
+        .card-image-wrapper {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #f9f9f9;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .design-card:hover .card-image {
+            transform: scale(1.03);
+        }
+
+        .card-info {
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-family: var(--font-main);
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            letter-spacing: 1px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-weight: 300;
+            line-height: 1.6;
+            white-space: pre-wrap; 
+        }
+
+        /* 샘플 보기 버튼 */
+        .view-btn {
+            display: inline-block;
+            padding: 10px 30px;
+            border: 1px solid var(--text-dark);
+            font-size: 12px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            font-family: var(--font-main);
+            font-weight: 400;
+        }
+
+        .design-card:hover .view-btn {
+            background-color: var(--text-dark);
+            color: #fff;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 푸터 */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 11px;
+            color: var(--text-light);
+            letter-spacing: 1px;
+            border-top: 1px solid var(--border-color);
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="HEDIT" class="logo-img">
+        </div>
+        <div class="subtitle">가장 우리다운 시작, HEDIT</div>
+    </header>
+
+    <div class="container">
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="showCategory('menu-type')">MENU TYPE (메뉴형)</button>
+            <button class="tab-btn" onclick="showCategory('scroll-type')">SCROLL TYPE (스크롤형)</button>
+        </div>
+
+        <div id="menu-type" class="design-grid active">
+            
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Menu_01_Simple')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Menu 01 Simple" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Menu_01_Simple</h2>
+                    <p class="card-desc">깔끔하고 직관적인&#10;탭 이동형 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+            
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Menu_02_Dynamic')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Menu 02 Dynamic" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Menu_02_Dynamic</h2>
+                    <p class="card-desc">애니메이션이 매력적인&#10;세련된 탭 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Menu_03_Formal')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Menu 03 Formal" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Menu_03_Formal</h2>
+                    <p class="card-desc">호텔 웨딩에 어울리는&#10;정격적인 탭 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+            
+        </div>
+
+        <div id="scroll-type" class="design-grid">
+            
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Scroll_01_Simple')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Scroll 01 Simple" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Scroll_01_Simple</h2>
+                    <p class="card-desc">물 흐르듯 자연스럽게&#10;이어지는 원페이지 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Scroll_02_Modern')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Scroll 02 Modern" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Scroll_02_Modern</h2>
+                    <p class="card-desc">모던하고 미니멀한&#10;원페이지 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+
+            <a href="javascript:void(0)" onclick="openPlaceholderAlert('Scroll_03_Natural')" class="design-card">
+                <div class="card-image-wrapper">
+                    <img src="https://drive.google.com/uc?export=view&id=1LSLvjcpJ8ybpSQa-3YZtsxTK8AfQo4OJ" alt="Scroll 03 Natural" class="card-image">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Scroll_03_Natural</h2>
+                    <p class="card-desc">그리너리하고 자연스러운&#10;원페이지 디자인</p>
+                    <span class="view-btn">샘플 보기</span>
+                </div>
+            </a>
+            
+        </div>
+    </div>
+
+    <footer>
+        © 2026 HEDIT. All rights reserved.
+    </footer>
+
+    <script>
+        function showCategory(categoryId) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            const grids = document.querySelectorAll('.design-grid');
+            grids.forEach(grid => grid.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(categoryId).classList.add('active');
+        }
+
+        function openPlaceholderAlert(designName) {
+            alert('[' + designName + '] 청첩장의\n예쁜 샘플을 준비 중입니다!\n\n조금만 기다려주세요 😊');
+        }
+    </script>
+</body>
+</html>
